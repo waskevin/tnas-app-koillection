@@ -1,0 +1,37 @@
+services:
+  koillection:
+    image: koillection/koillection:1.8.6
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      DB_DRIVER: pdo_pgsql
+      DB_NAME: koillection
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: koillection
+      DB_PASSWORD: ${DB_PASSWORD:-change-this-password}
+      DB_VERSION: 16
+      PHP_TZ: Asia/Shanghai
+      HTTPS_ENABLED: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "10051:80"
+    volumes:
+      - ./conf:/conf
+      - ./uploads:/uploads
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: koillection
+      POSTGRES_USER: koillection
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-this-password}
+    volumes:
+      - ./postgresql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U koillection -d koillection"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
