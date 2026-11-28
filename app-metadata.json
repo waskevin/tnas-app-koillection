@@ -1,0 +1,13 @@
+{
+  "name": "Koillection",
+  "source": "https://koillection.github.io/",
+  "docker_image": "koillection/koillection:1.8.6",
+  "version": "1.8.6",
+  "repository": "https://github.com/waskevin/tnas-app-koillection",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Koillection container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
